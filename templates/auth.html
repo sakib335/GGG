@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0604">
+<title>Tzr X Storm • Sign In</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon-192.png">
+<style>
+:root{--bg:#0a0503;--card:rgba(32,17,10,.72);--line:rgba(251,191,36,.20);--text:#fff7e6;--muted:#b39a78;--gold:#fbbf24;--amber:#d97706;--red:#dc2626;--green:#34d399}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 520px at 0% -10%,rgba(220,38,38,.32),transparent 60%),radial-gradient(800px 500px at 110% 0%,rgba(245,158,11,.24),transparent 55%),var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.logo{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
+.logo img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(251,191,36,.45))}
+.logo h1{margin:8px 0 0;font-size:24px;letter-spacing:.6px;background:linear-gradient(90deg,#fff,#fde68a,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo h1.brand{font-size:27px;font-weight:900;letter-spacing:1.5px;background-size:300% 100%;background-image:linear-gradient(90deg,#fff,#fde68a,#fbbf24,#ef4444,#fbbf24,#fde68a,#fff);animation:brandflow 6s linear infinite}
+.logo h1.brand b{color:transparent;-webkit-text-stroke:1px #fbbf24;font-size:1.15em}
+.logo img{animation:logoglow 3s ease-in-out infinite}
+@keyframes brandflow{to{background-position:300% 0}}@keyframes logoglow{50%{filter:drop-shadow(0 0 24px rgba(239,68,68,.65))}}
+.mu{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:rgba(32,17,10,.8);color:var(--gold);border-radius:999px;padding:8px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.logo p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:10px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{color:#fff;background:linear-gradient(135deg,var(--amber),var(--red))}
+label{display:block;font-size:11px;letter-spacing:.6px;color:var(--muted);margin:12px 0 6px;font-weight:700}
+input{width:100%;font:inherit;background:rgba(10,5,2,.7);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 13px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+.pw{position:relative}.pw span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;user-select:none}
+.go{width:100%;margin-top:18px;border:0;color:#fff;font:inherit;font-weight:800;padding:13px;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,var(--amber),var(--red))}
+.go:disabled{opacity:.55;cursor:not-allowed}
+.err{display:none;margin-top:12px;font-size:13px;color:#fda4af;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);border-radius:10px;padding:9px 11px}
+.hint{margin-top:14px;text-align:center;color:var(--muted);font-size:12px}
+.hint a{color:var(--gold);cursor:pointer;font-weight:700}
+</style></head><body>
+<button class="mu" id="mu" type="button">🎵 Music</button>
+<audio id="bg" loop preload="auto" src="/music.mp3"></audio>
+<div class="box">
+  <div class="logo"><img src="/static/logo.png" alt="TZR"><h1 class="brand">TZR <b>X</b> STORM</h1><p>GUILD BOT DASHBOARD</p></div>
+  <div class="tabs"><button id="tIn" class="on" type="button">Sign In</button><button id="tUp" type="button">Sign Up</button></div>
+  <div id="form">
+    <label for="u">USERNAME</label>
+    <input id="u" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="username">
+    <label for="p">PASSWORD</label>
+    <div class="pw"><input id="p" type="password" autocomplete="current-password" maxlength="128" placeholder="password"><span id="eye">SHOW</span></div>
+    <div id="c2" style="display:none">
+      <label for="p2">CONFIRM PASSWORD</label>
+      <input id="p2" type="password" autocomplete="new-password" maxlength="128" placeholder="password dobara">
+    </div>
+    <div class="err" id="err"></div>
+    <button class="go" id="go" type="button">Sign In</button>
+    <div class="hint" id="hint">Account nahi hai? <a id="sw">Sign Up karo</a></div>
+  </div>
+</div>
+<script>
+let mode='in';const $=i=>document.getElementById(i);
+function setMode(m){mode=m;$('tIn').classList.toggle('on',m==='in');$('tUp').classList.toggle('on',m==='up');
+  $('c2').style.display=m==='up'?'block':'none';$('go').textContent=m==='up'?'Create Account':'Sign In';
+  $('p').autocomplete=m==='up'?'new-password':'current-password';$('err').style.display='none';
+  $('hint').innerHTML=m==='up'?'Pehle se account hai? <a id="sw">Sign In karo</a>':'Account nahi hai? <a id="sw">Sign Up karo</a>';
+  $('sw').onclick=()=>setMode(m==='up'?'in':'up');
+  history.replaceState(null,'',m==='up'?'/signup':'/login')}
+$('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');
+$('eye').onclick=()=>{const s=$('p').type==='password';$('p').type=s?'text':'password';$('eye').textContent=s?'HIDE':'SHOW'};
+function showErr(t){const e=$('err');e.textContent=t;e.style.display='block'}
+async function submit(){
+  const username=$('u').value.trim(),password=$('p').value;
+  if(!username||!password)return showErr('Username aur password dono bharo.');
+  if(mode==='up'&&password!==$('p2').value)return showErr('Dono password match nahi kar rahe.');
+  $('go').disabled=true;$('err').style.display='none';
+  try{
+    const r=await fetch('/api/auth/'+(mode==='up'?'signup':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+    const j=await r.json().catch(()=>({ok:false,error:'Server se galat jawab aaya.'}));
+    if(!j.ok)throw new Error(j.error||'Failed');
+    location.href='/';
+  }catch(e){showErr(e.message)}finally{$('go').disabled=false}
+}
+$('go').onclick=submit;
+['u','p','p2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
+setMode(location.pathname==='/signup'?'up':'in');
+const bg=$('bg');let want=true;
+const tryPlay=()=>{if(!want)return;bg.play().then(()=>{removeEventListener('pointerdown',tryPlay);removeEventListener('keydown',tryPlay)}).catch(()=>{})};
+addEventListener('pointerdown',tryPlay);addEventListener('keydown',tryPlay);tryPlay();
+$('mu').onclick=e=>{e.stopPropagation();if(bg.paused){want=true;bg.play().catch(()=>{});$('mu').textContent='🎵 Music'}else{want=false;bg.pause();$('mu').textContent='🔇 Music'}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body></html>
